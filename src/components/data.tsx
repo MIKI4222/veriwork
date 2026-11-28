@@ -55,21 +55,21 @@ export function Tracker({transaction}: {transaction: ReturnType<typeof useTransa
   const {tx, track} = transaction;
   if (!tx) return null;
   return <section className="panel section" aria-live="polite">
-    <h2>Транзакция GenLayer</h2>
+    <h2>GenLayer transaction</h2>
     <ol className="track">
-      {["Подпись в кошельке", "Транзакция отправлена", "Консенсус валидаторов", "Подтверждено"].map((label, i) =>
+      {["Wallet signature", "Transaction submitted", "Validator consensus", "Finalized"].map((label, i) =>
         <li key={label} aria-current={tx.step === i && !tx.error ? "step" : undefined}>{i < tx.step || tx.step === 3 ? "✓ " : ""}{label}</li>)}
     </ol>
     {tx.hash && <a className="mono" href={explorer + "/tx/" + tx.hash}>{tx.hash}</a>}
-    {tx.step === 2 && !tx.error && <div><progress className="consensus-progress" aria-label="Ожидание финализации"/><p className="pending">Ожидание финализации. При оценке доказательств валидаторы независимо проверяют веб-источники.</p></div>}
+    {tx.step === 2 && !tx.error && <div><progress className="consensus-progress" aria-label="Waiting for finalization"/><p className="pending">Waiting for finalization. When evaluating evidence, validators independently check the web sources.</p></div>}
     {tx.error && <p className="error" role="alert">{tx.error}</p>}
-    {tx.error && tx.hash && <button onClick={() => track(tx.hash!)}>Проверить тот же хеш</button>}
+    {tx.error && tx.hash && <button onClick={() => track(tx.hash!)}>Check this transaction again</button>}
   </section>;
 }
 
 export function Feedback({error, loading}: {error?: string; loading?: boolean}) {
   if (error) return <p className="error" role="alert">{error}</p>;
-  return loading ? <p role="status" className="muted">Читаем данные GenLayer…</p> : null;
+  return loading ? <p role="status" className="muted">Loading GenLayer data…</p> : null;
 }
 export function field(data: FormData, key: string) {
   return String(data.get(key) ?? "").trim();

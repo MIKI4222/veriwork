@@ -6,10 +6,10 @@ import { cases, milestones } from "@/lib/genlayer";
 import { Feedback, useData } from "@/components/data";
 
 const steps = [
-  ["Согласовать критерии", "Заказчик создаёт этап и публикует конкретные критерии приёмки в Milestone Judge."],
-  ["Представить результат", "Исполнитель публикует ссылку на доступный результат и поясняет, где искать подтверждения."],
-  ["Запустить проверку", "Валидаторы GenLayer независимо открывают источники и оценивают каждый критерий."],
-  ["Получить вердикт", "При согласии валидаторов результат сохраняется в контракте вместе с отчётом по критериям."],
+  ["Agree on criteria", "The client creates a milestone and records specific acceptance criteria in Milestone Judge."],
+  ["Submit the deliverable", "The contractor submits a public link and explains where to find the evidence."],
+  ["Request a review", "GenLayer validators independently retrieve the sources and assess each criterion."],
+  ["Receive a verdict", "When validators agree, the contract stores the verdict and the findings for each criterion."],
 ];
 const load = () => Promise.all([milestones.count(), cases.count()]);
 
@@ -18,19 +18,19 @@ export default function Home() {
   const data = useData(load, 0);
   return <>
     <section className="hero"><p className="kicker">GenLayer Studio Next</p>
-      <h1>Приёмка работы по проверяемым критериям</h1>
-      <p>Заказчик и исполнитель видят, что проверили валидаторы, на какие доказательства они опирались и какой вердикт записан в GenLayer.</p>
-      <div className="row"><Link className="button primary" href="/workspace">Открыть рабочую область</Link>
-        <Link className="button" href="/treasury">Открыть SLA-реестр</Link></div>
+      <h1>Verify work against clear acceptance criteria</h1>
+      <p>Clients and contractors can see which criteria validators checked, what evidence they reviewed, and which verdict GenLayer recorded.</p>
+      <div className="row"><Link className="button primary" href="/workspace">Open workspace</Link>
+        <Link className="button" href="/treasury">Open SLA ledger</Link></div>
     </section>
-    <section aria-label="Данные сети" className="section">
+    <section aria-label="On-chain data" className="section">
       <Feedback error={data.error} loading={!data.value}/>
       {data.value && <div className="grid metrics">
-        <div className="panel"><strong>{String(data.value[0])}</strong><span className="metric-label">Этапов в Milestone Judge</span></div>
-        <div className="panel"><strong>{String(data.value[1])}</strong><span className="metric-label">Записей в SLA-реестре</span></div>
+        <div className="panel"><strong>{String(data.value[0])}</strong><span className="metric-label">Milestone Judge milestones</span></div>
+        <div className="panel"><strong>{String(data.value[1])}</strong><span className="metric-label">SLA ledger cases</span></div>
       </div>}
     </section>
-    <section className="section"><h2>Как проходит проверка</h2>
+    <section className="section"><h2>How verification works</h2>
       <div className="grid">{steps.map(([title], i) =>
         <button key={title} aria-pressed={i === selected} onClick={() => setSelected(i)}>{title}</button>)}</div>
       <p className="panel section">{steps[selected][1]}</p>

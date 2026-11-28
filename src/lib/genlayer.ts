@@ -43,7 +43,7 @@ export function sameAddress(a: string | undefined, b: string) {
 }
 export function explain(error: unknown) {
   if (!(error instanceof Error)) return String(error);
-  if (/4001|user rejected|user denied/i.test(error.message)) return "Запрос отклонён в кошельке.";
+  if (/4001|user rejected|user denied/i.test(error.message)) return "The wallet request was rejected.";
   return ("shortMessage" in error && typeof error.shortMessage === "string" ? error.shortMessage : error.message)
     .replace(/^.*\[EXPECTED\]\s*/s, "").slice(0, 750);
 }
@@ -58,7 +58,7 @@ export async function send(provider: Provider, account: Address, address: Addres
   const fees = quote && { distribution: quote.distribution, feeValue: quote.feeValue };
   const hash: unknown = await wallet.writeContract({ ...call, fees });
   if (typeof hash !== "string" || !/^0x[0-9a-f]{64}$/i.test(hash)) {
-    throw new Error("SDK не вернул идентификатор транзакции.");
+    throw new Error("The SDK did not return a transaction ID.");
   }
   return hash as Hash;
 }
@@ -66,6 +66,6 @@ export async function finalize(hash: Hash) {
   const receipt = await client.waitForFinalization({ hash: hash as GenLayerHash, interval: 3000, retries: 45 });
   const result = receipt.txExecutionResultName;
   if (!result || !["SUCCESS", "FINISHED_WITH_RETURN"].includes(result)) {
-    throw new Error("Транзакция завершена. Результат выполнения: " + (result ?? "не подтверждён"));
+    throw new Error("Transaction finalized with execution result: " + (result ?? "unconfirmed"));
   }
 }

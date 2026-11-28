@@ -4,11 +4,11 @@ import "./style.css";
 
 export const metadata: Metadata = {
   title: { default: "VeriWork | GenLayer", template: "%s | VeriWork" },
-  description: "Проверка цифровых работ и отчётов о простоях через консенсус GenLayer.",
+  description: "Verify digital deliverables and downtime reports through GenLayer consensus.",
 };
 
 export default function Layout({ children }: Readonly<{children: React.ReactNode}>) {
-  return <html lang="ru"><body><WalletProvider><Navigation/><main>{children}</main>
-    <footer><strong>VeriWork</strong><span>Проверка цифровых работ · GenLayer Studio</span></footer>
+  return <html lang="en"><body><WalletProvider><Navigation/><main>{children}</main>
+    <footer><strong>VeriWork</strong><span>Digital work verification · GenLayer Studio</span></footer>
   </WalletProvider></body></html>;
 }

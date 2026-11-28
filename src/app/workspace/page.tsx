@@ -1,3 +1,3 @@
 import { Workspace } from "@/components/milestones";
-export const metadata = { title: "Рабочая область" };
+export const metadata = { title: "Workspace" };
 export default Workspace;

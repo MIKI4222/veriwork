@@ -1,48 +1,48 @@
 # VeriWork
 
-VeriWork — интерфейс для проверки цифровых работ и оценки простоев в GenLayer Studio Next. Стороны заранее согласуют критерии, исполнитель подаёт публичное доказательство, а валидаторы независимо проверяют веб-источники. Вердикт и отчёт хранятся в контракте.
+VeriWork helps clients and contractors agree on acceptance criteria for digital work and verify submitted evidence through GenLayer consensus. Validators independently inspect a public source, and the contract records the resulting verdict and report. The app also includes an SLA incident ledger that assesses downtime from public reports.
 
-## Контракты
+## Contracts
 
-| Контракт | Адрес | Назначение |
+| Contract | Studio Next address | Purpose |
 | --- | --- | --- |
-| Milestone Judge | [`0xbE35284A359C6C21d8Dc258903abE6aEca7607f8`](https://explorer-studio-next.genlayer.com/address/0xbE35284A359C6C21d8Dc258903abE6aEca7607f8) | Этапы, доказательства, повторные подачи и вердикты |
-| ServiceCreditLedger | [`0x864236bEFF5762Ef809e3ed3F163F3df03EB56C8`](https://explorer-studio-next.genlayer.com/address/0x864236bEFF5762Ef809e3ed3F163F3df03EB56C8) | Регистрация инцидентов, оценка допустимого простоя и история оценок |
+| Milestone Judge | [`0xbE35284A359C6C21d8Dc258903abE6aEca7607f8`](https://explorer-studio-next.genlayer.com/address/0xbE35284A359C6C21d8Dc258903abE6aEca7607f8) | Milestones, evidence submissions, revisions, and verdicts |
+| ServiceCreditLedger | [`0x864236bEFF5762Ef809e3ed3F163F3df03EB56C8`](https://explorer-studio-next.genlayer.com/address/0x864236bEFF5762Ef809e3ed3F163F3df03EB56C8) | Incident registration, downtime assessment, and assessment history |
 
-Платёжные возможности исходного ТЗ требуют другого контракта. По заданным адресам отсутствуют выпуск и перевод кредитов, эскроу и выплата. UI отображает живые данные этих контрактов.
+These deployments support evidence verification and SLA assessment. Service credits, transfers, escrow, and settlement require a payment contract.
 
-## Архитектура
+## Architecture
 
-Next.js App Router, React, TypeScript и Tailwind. GenLayerJS читает сеть Studio Devnet (61997). Для записи SDK использует подключённый EIP-1193 кошелёк. Интерфейс показывает идентификатор транзакции и ждёт финализации. При прерванном ожидании можно повторить проверку того же хеша.
+The app uses Next.js App Router, React, TypeScript, and Tailwind. GenLayerJS reads Studio Devnet (chain ID 61997) and uses an EIP-1193 wallet for writes. The interface displays each transaction ID and tracks finalization. You can retry tracking the same transaction if polling is interrupted.
 
-- `/` — обзор, схема процесса и показатели контрактов.
-- `/workspace` — список этапов, фильтры текущей страницы и создание.
-- `/milestone/[id]` — доказательства, запуск оценки и отчёт.
-- `/treasury` — публичный SLA-реестр и исторические оценки.
-- `/docs` — архитектура и инструкция для ревьюера.
+- `/` — protocol overview, interactive workflow, and on-chain counts.
+- `/workspace` — milestone list, filters for the current page, and milestone creation.
+- `/milestone/[id]` — evidence, review requests, and on-chain reports.
+- `/treasury` — public SLA incident ledger and assessment history.
+- `/docs` — architecture and reviewer walkthrough.
 
-## Локальный запуск
+## Local setup
 
-Требуется Node.js 20.9+ и npm. Скопируйте `.env.example` в `.env.local` для переопределения публичных настроек. Значения по умолчанию совпадают с примером.
+Use Node.js 20.9 or later. Copy `.env.example` to `.env.local` to override the defaults.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Откройте http://localhost:3000. Для чтения достаточно доступа к RPC. Для записи подключите кошелёк с тестовыми GEN в Studio Devnet. Сценарий приёмки и пример доказательства доступны в `/docs`.
+Open http://localhost:3000. Reads need RPC access. Writes require a connected wallet with test GEN on Studio Devnet. See `/docs` for a sample evidence URL and a two-wallet walkthrough.
 
 ```sh
 npm run lint
 npm run build
 ```
 
-## Развёртывание на Vercel
+## Deploy to Vercel
 
-Импортируйте репозиторий с исходниками, выберите каталог проекта как Root Directory и оставьте пресет Next.js. Укажите публичные переменные из `.env.example` в настройках окружения. После сборки откройте `/docs` и проверьте живое чтение с публичного URL.
+Import the GitHub repository, keep the root directory at `./`, and select the Next.js preset. Set any public configuration overrides from `.env.example` in the Vercel project settings. Once the deployment is ready, open the site and verify that both contract counts load.
 
-## Материалы для GenLayer Portal
+## GenLayer Portal submission
 
-Для подачи подготовьте URL развёрнутого приложения, репозиторий и последовательность идентификаторов транзакций собственного тестового прогона. Ревьюеру нужны ссылки на создание этапа, подачу доказательства, финальный результат оценки и сохранённый отчёт. Принцип эквивалентности относится к оценке доказательства валидаторами. SLA-реестр демонстрирует независимую проверку временных интервалов и детерминированный подсчёт их объединения.
+Include the deployed app URL, repository, contract addresses, and transaction IDs from a complete test run. A reviewer should be able to trace milestone creation, evidence submission, and the finalized review. The Equivalence Principle governs how validators compare evidence assessments. The separate SLA ledger demonstrates independent verification of incident intervals and deterministic calculation of their union.
 
 [GenLayer Portal](https://portal.genlayer.foundation/how-it-works/) · [Builder Resources](https://portal.genlayer.foundation/builders/resources/)

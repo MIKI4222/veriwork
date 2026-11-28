@@ -48,7 +48,7 @@ export function Navigation() {
     setError("");
     try {
       const provider = ethereum();
-      if (!provider) throw new Error("Откройте приложение в браузере с EIP-1193-кошельком.");
+      if (!provider) throw new Error("Open VeriWork in a browser with an EIP-1193 wallet.");
       if (!account) await provider.request({method:"eth_requestAccounts"});
       const current = Number(await provider.request({method:"eth_chainId"}));
       if (current === chainId) return;
@@ -69,14 +69,14 @@ export function Navigation() {
       setBusy(false);
     }
   }
-  return <header><nav aria-label="Основная навигация">
+  return <header><nav aria-label="Main navigation">
     <Link href="/" className="brand"><ShieldCheck size={24}/>VeriWork</Link>
-    <Link href="/workspace">Этапы</Link><Link href="/treasury">SLA-реестр</Link><Link href="/docs">Документация</Link>
+    <Link href="/workspace">Milestones</Link><Link href="/treasury">SLA Ledger</Link><Link href="/docs">Documentation</Link>
     <div className="row wallet"><span className={chain === chainId ? "good" : "muted"}>
-      {chain === chainId ? "Studio Next" : account ? "Другая сеть" : "Кошелёк отключён"}</span>
+      {chain === chainId ? "Studio Next" : account ? "Wrong network" : "Wallet disconnected"}</span>
       {account && chain === chainId ?
         <span className="mono" title={account}>{account.slice(0,6)}…{account.slice(-4)}</span> :
-        <button disabled={busy} onClick={connect}>{account ? "Сменить сеть" : "Подключить кошелёк"}</button>}
+        <button disabled={busy} onClick={connect}>{account ? "Switch network" : "Connect wallet"}</button>}
     </div>
     {error && <span className="error" role="alert">{error}</span>}
   </nav></header>;
