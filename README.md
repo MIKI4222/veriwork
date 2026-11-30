@@ -18,8 +18,15 @@ The app uses Next.js App Router, React, TypeScript, and Tailwind. GenLayerJS rea
 - `/` — protocol overview, interactive workflow, and on-chain counts.
 - `/workspace` — milestone list, filters for the current page, and milestone creation.
 - `/milestone/[id]` — evidence, review requests, and on-chain reports.
+- `/milestone/[id]/review` — revision history, per-criterion comparisons, and a JSON audit export.
 - `/treasury` — public SLA incident ledger and assessment history.
 - `/docs` — architecture and reviewer walkthrough.
+
+## Revision audit milestone
+
+The accepted first revision showed only the most recent evidence submission and report. Now a reviewer can open **Revision audit** from the workspace or an individual milestone and inspect every submission, including earlier verdicts, sources, explanations, and missing evidence. Comparing two attempts identifies exactly which acceptance criteria changed. The URL records the attempt numbers so both parties can reopen the same comparison, and the JSON export preserves the displayed records with their network and contract provenance.
+
+The audit reads the existing Milestone Judge views by explicit attempt number. Each attempt exposes the latest report that the contract returns for it. The workspace continues to submit and review evidence against the same deployments. See [the milestone checklist](docs/revision-audit.md) for a reviewer walkthrough and scope.
 
 ## Local setup
 

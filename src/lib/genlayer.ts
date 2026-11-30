@@ -1,6 +1,6 @@
 import { createClient } from "genlayer-js";
 import { studioDevnet } from "genlayer-js/chains";
-import type { CalldataEncodable, Hash as GenLayerHash } from "genlayer-js/types";
+import type { CalldataEncodable, Hash as GenLayerHash, TransactionHashVariant } from "genlayer-js/types";
 import type { Address, Hash } from "viem";
 import { explorer, judge, ledger, rpc } from "./config";
 
@@ -13,8 +13,8 @@ export const client = createClient({ chain: network, endpoint: rpc });
 export type Provider = NonNullable<NonNullable<Parameters<typeof createClient>[0]>["provider"]>;
 export type Args = CalldataEncodable[];
 
-export async function read<T>(address: Address, functionName: string, args: Args = []) {
-  return await client.readContract({ address, functionName, args }) as T;
+export async function read<T>(address: Address, functionName: string, args: Args = [], transactionHashVariant?: TransactionHashVariant) {
+  return await client.readContract({ address, functionName, args, transactionHashVariant }) as T;
 }
 
 export type Milestone = {
@@ -23,13 +23,28 @@ export type Milestone = {
   creator: string; executor: string; deadline: number | bigint;
   submission_count: number | bigint; max_submissions: number | bigint; status: string;
 };
+export type Submission = {
+  attempt: number | bigint; submitter: string; evidence_url: string;
+  explanation: string; supplementary_url: string; submitted_at: string;
+  evaluation_runs: number | bigint; status: string;
+};
+export type CriterionResult = {criterion: string; status: "PASS" | "FAIL" | "UNCLEAR"; explanation: string};
+export type Verification = {
+  attempt: number | bigint; run: number | bigint; evaluator: string; decision: string;
+  evidence_accessible: boolean; evidence_relevant: boolean; deliverable_present: boolean;
+  evidence_sufficient: boolean; criteria_results: CriterionResult[]; evidence_summary: string;
+  missing_items: string[]; unverified_claims: string[];
+  confidence: number | bigint; verified_at: string; verification_status: string;
+};
 export type Incident = {
   id: string; service: string; owner: string; incident_urls: string[];
   period_start: string; period_end: string; allowed_downtime_seconds: number; assessment_count: number;
 };
 export const milestones = {
   count: () => read<number | bigint>(judge, "get_milestone_count"),
-  get: (id: bigint) => read<Milestone>(judge, "get_milestone", [id]),
+  get: (id: bigint, state?: TransactionHashVariant) => read<Milestone>(judge, "get_milestone", [id], state),
+  submission: (id: bigint, attempt: number, state?: TransactionHashVariant) => read<Submission>(judge, "get_submission", [id, attempt], state),
+  verification: (id: bigint, attempt: number, state?: TransactionHashVariant) => read<Verification>(judge, "get_verification", [id, attempt], state),
 };
 export const cases = {
   count: () => read<number | bigint>(ledger, "get_case_count"),

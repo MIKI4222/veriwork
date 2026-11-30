@@ -74,6 +74,7 @@ export function Workspace() {
       {entries && <><div className="grid section">{entries.map(item =>
         <article className="panel" key={String(item.id)}><div className="row"><span className="mono">#{String(item.id)}</span><Status status={item.status}/></div>
           <h2><Link href={"/milestone/" + item.id}>{item.project_name}</Link></h2><p>{item.expected_deliverable}</p>
+          {Number(item.submission_count) > 0 && <Link href={`/milestone/${item.id}/review`}>Revision audit</Link>}
         </article>)}</div>
         {entries.length === 0 && <p className="muted">No milestones on this page match the selected filter.</p>}
         <div className="row"><button disabled={!page} onClick={() => setPage(n => n - 1)}>Newer</button>
@@ -83,7 +84,6 @@ export function Workspace() {
   </>;
 }
 
-type Submission = { evidence_url:string; explanation:string; supplementary_url:string; evaluation_runs:number | bigint };
 export function MilestoneRoom({id}: {id: string}) {
   const {account} = useWallet();
   const [revision, setRevision] = useState(0);
@@ -91,8 +91,9 @@ export function MilestoneRoom({id}: {id: string}) {
   const load = useCallback(async () => {
     const mid = BigInt(id);
     const [item, state] = await Promise.all([milestones.get(mid), read<{deadline_passed:boolean; attempts_left:number | bigint}>(judge,"get_status",[mid])]);
-    const submission = Number(item.submission_count) ? await read<Submission>(judge,"get_submission",[mid,0]) : undefined;
-    const verdict = Number(submission?.evaluation_runs) > 0 ? await read<Record<string,unknown>>(judge,"get_verification",[mid,0]) : undefined;
+    const attempt = Number(item.submission_count);
+    const submission = attempt ? await milestones.submission(mid, attempt) : undefined;
+    const verdict = Number(submission?.evaluation_runs) > 0 ? await milestones.verification(mid, attempt) : undefined;
     return {item, state, submission, verdict};
   }, [id]);
   const data = useData(load, revision);
@@ -115,6 +116,7 @@ export function MilestoneRoom({id}: {id: string}) {
   return <><Link href="/workspace">All milestones</Link><div className="row section"><span className="mono">#{id}</span><Status status={item.status}/>
       <button onClick={() => setRevision(n => n + 1)}>Refresh</button></div>
     <h1>{item.project_name}</h1><ExplorerLinks/><Feedback error={data.error}/>
+    <div className="row section"><Link href={`/milestone/${id}/review`} className="button">Open revision audit</Link></div>
     <div className="grid section"><section className="panel"><h2>Task</h2><p>{item.task_description}</p><h3>Expected deliverable</h3><p>{item.expected_deliverable}</p>
       <h3>Acceptance criteria</h3><ol>{item.acceptance_criteria.map(criterion => <li key={criterion}>{criterion}</li>)}</ol>
     </section><section className="panel"><h2>Participants</h2>

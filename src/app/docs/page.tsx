@@ -17,6 +17,10 @@ export default function Docs() {
       <p>Studio Devnet RPC (61997) <code>{rpc}</code></p>
       <a href="https://docs.genlayer.com/developers/intelligent-contracts/equivalence-principle">Read about the Equivalence Principle</a>
     </section>
+    <section className="panel section"><h2>Audit a revision</h2>
+      <p>Open a milestone in the <Link href="/workspace">workspace</Link> and select Open revision audit. Select a submission and optionally compare it with another attempt. The audit shows evidence links, verdicts, changes in criterion status, and the validators’ recorded explanations.</p>
+      <p>The address bar keeps the attempt selection for sharing. Download the audit JSON to retain a copy with the chain ID, contract address, and read time. The existing contract exposes the latest report for each attempt.</p>
+    </section>
     <section className="panel section"><h2>Quick test</h2><ol>
       <li>Open the <Link href="/treasury">SLA ledger</Link>, select a case, and view a saved assessment if one is available.</li>
       <li>Connect your wallet to Studio Next and use the Studio faucet to get test GEN. Use two addresses for the full workflow.</li>
